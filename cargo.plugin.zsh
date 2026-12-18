@@ -39,6 +39,7 @@ cargo_plugin_init() {
 
     typeset -g CARGO_HOME="${CARGO_HOME:-${HOME}/.cargo}"
 
+    @zplugins_add_to_path cargo "$(brew --prefix rustup)/bin"
     @zplugins_add_to_path cargo "${CARGO_HOME}/bin"
 }
 

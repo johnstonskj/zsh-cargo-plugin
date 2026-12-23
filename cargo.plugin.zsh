@@ -7,6 +7,8 @@
 # @license: MIT AND Apache-2.0
 #
 
+typeset -g CARGO_HOME
+
 ############################################################################
 # @section Public
 # @description Useful Cargo functions.
@@ -18,14 +20,14 @@ function cargo_all_installed {
     local list=$(cargo install --list |grep -E "^[^ ]" | cut -d ' ' -f 1 | tr '\n' ':')
     printf '%s' ":${list}:"
 }
-@zplugins_remember_fn cargo cargo_all_installed
+zplugins_remember_fn cargo cargo_all_installed
 
 function cargo_crate_exists {
     builtin emulate -L zsh
 
     [[ ":$(cargo_all_installed):" == *":${1}:"* ]]
 }
-@zplugins_remember_fn cargo cargo_crate_exists
+zplugins_remember_fn cargo cargo_crate_exists
 
 ############################################################################
 # @section Lifecycle
@@ -35,17 +37,16 @@ function cargo_crate_exists {
 cargo_plugin_init() {
     builtin emulate -L zsh
 
-    @zplugins_envvar_save cargo CARGO_HOME
+    zplugins_envvar_save cargo CARGO_HOME
+    CARGO_HOME="${CARGO_HOME:-${HOME}/.cargo}"
 
-    typeset -g CARGO_HOME="${CARGO_HOME:-${HOME}/.cargo}"
-
-    @zplugins_add_to_path cargo "$(brew --prefix rustup)/bin"
-    @zplugins_add_to_path cargo "${CARGO_HOME}/bin"
+    zplugins_add_to_path cargo "$(brew --prefix rustup)/bin"
+    zplugins_add_to_path cargo "${CARGO_HOME}/bin"
 }
 
 # @internal
 cargo_plugin_unload() {
     emulate -L zsh
 
-    @zplugins_envvar_restore cargo CARGO_HOME
+    zplugins_envvar_restore cargo CARGO_HOME
 }

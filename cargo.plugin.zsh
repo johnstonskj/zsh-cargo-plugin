@@ -6,6 +6,17 @@
 # @version: 0.1.1
 # @license: MIT AND Apache-2.0
 #
+# @description
+#
+# Ensures the `CARGO_HOME` environment variable contains the directory of th
+# user-local Cargo installation. Additionally, adds rustup and cargo `bin`
+# directories to `PATH`.
+#
+# ### Variables
+#
+# * **CARGO_HOME**; Should contain the directory of the user-local Cargo
+#   installation.
+#
 
 typeset -g CARGO_HOME
 
